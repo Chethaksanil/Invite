@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One Tiny Question 🥺</title>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 380px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  }
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
+  .subtext {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 40px;
+  }
+
+  button {
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: transform 0.2s ease;
+  }
+
+  #yes {
+    background: #ff4d88;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 35px;
+  }
+
+  #no {
+    background: #ddd;
+    color: black;
+  }
+
+  /* Loading screen */
+  .loading {
+    position: fixed;
+    inset: 0;
+    background: #ffd6e8;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 22px;
+    z-index: 999;
+  }
+
+  .dots::after {
+    content: '';
+    animation: dots 1.5s infinite;
+  }
+
+  @keyframes dots {
+    0% { content: ''; }
+    33% { content: '.'; }
+    66% { content: '..'; }
+    100% { content: '...'; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>
+    Chirag 🥺✨<br><br>
+    Are you coming to Goa with me?
+  </h2>
+
+  <div class="subtext">
+    Just vibes, beaches, food & good memories 🌴🌊
+  </div>
+
+  <button id="yes">Yus 😌</button>
+  <button id="no">No 🙄</button>
+</div>
+
+<div class="loading" id="loading">
+  ✈️ Booking tickets<span class="dots"></span><br><br>
+  🌴 Goa loading good vibes 🌊
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-littleidea.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const music = document.getElementById("music");
+  const loading = document.getElementById("loading");
+
+  let yesScale = 1;
+  let musicStarted = false;
+
+  moveNo();
+
+  function moveNo() {
+    const card = document.querySelector(".card");
+    const maxX = card.offsetWidth - noBtn.offsetWidth;
+    const maxY = card.offsetHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  }
+
+  function startMusic() {
+    if (!musicStarted) {
+      music.play();
+      musicStarted = true;
+    }
+  }
+
+  function noAttempt() {
+    startMusic();
+    alert("No seems shy 🙈");
+    yesScale += 0.15;
+    yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+    moveNo();
+  }
+
+  ["mouseover", "mouseenter", "mousedown", "touchstart", "focus"].forEach(evt => {
+    noBtn.addEventListener(evt, noAttempt);
+  });
+
+  noBtn.addEventListener("click", e => {
+    e.preventDefault();
+    noAttempt();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    startMusic();
+    loading.style.display = "flex";
+
+    setTimeout(() => {
+      window.location.href = "thankyou.html";
+    }, 2500);
+  });
+</script>
+
+</body>
+</html>
